@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Live MTR next-train arrivals for all 10 lines — pin your own stations, English / 繁體中文. 港鐵即時班次，釘選你的車站。" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f5" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116" />
+<!-- Add to Home Screen (iOS Safari / Android Chrome) looks app-like -->
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MTR Trains" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e2231a'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle'%3E%F0%9F%9A%87%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+<title>MTR Train Arrival Monitor</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef1f5;
+    --surface: #ffffff;
+    --text: #10151d;
+    --dim: #5b6a7d;
+    --border: #d8dfe8;
+    --accent: #e2231a;
+    --star: #f5a623;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --surface: #171c24;
+      --text: #f2f5f8;
+      --dim: #93a1b3;
+      --border: #262e3a;
+      --accent: #ff4b42;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Avenir Next", "PingFang HK", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; min-height: 2rem; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 48rem; margin: 0 auto; padding: env(safe-area-inset-top, 0px) 1rem 2.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; }
+  .live-dot { position: relative; width: .625rem; height: .625rem; flex: none; }
+  .live-dot::before, .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 999px; background: var(--accent); }
+  .live-dot::before { opacity: .6; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+  @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .live-dot::before { animation: none; } .spin { animation: none !important; } }
+  .live-label { font-size: .875rem; font-weight: 600; }
+  .clock { font-size: .875rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .top-actions { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
+  .lang-toggle { display: flex; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; }
+  .lang-toggle button { min-height: 2.25rem; padding: 0 .875rem; font-size: .875rem; font-weight: 600; color: var(--dim); }
+  .lang-toggle button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .icon-btn { display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--border); border-radius: 999px; color: var(--dim); flex: none; }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Cards */
+  .card { background: var(--surface); border-radius: 1.5rem; overflow: hidden; box-shadow: 0 1px 3px rgba(16,21,29,.08); }
+  .card-bar { height: .5rem; }
+  .card-body { padding: 1rem; }
+  .board-head { display: flex; align-items: center; gap: .75rem; }
+  .board-title { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
+  @media (min-width: 640px) { h1 { font-size: 1.875rem; } }
+  h1 .alt { margin-left: .5rem; font-size: 1rem; font-weight: 500; color: var(--dim); }
+  .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: .25rem .625rem; font-size: .75rem; font-weight: 600; color: #fff; min-height: 0; }
+  button.pill { min-height: 2rem; }
+  .star-btn { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--border); border-radius: 999px; color: var(--dim); flex: none; }
+  .star-btn.plain { width: 2.25rem; height: 2.25rem; border: 0; }
+  .delay { margin: 1rem 0 0; border-radius: .75rem; padding: .5rem .75rem; font-size: .875rem; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .board-msg { padding: 2rem 0; text-align: center; color: var(--dim); }
+  .board-msg p { margin: 0; }
+  .retry { margin-top: .75rem; min-height: 2.5rem; border-radius: 999px; padding: 0 1.25rem; font-weight: 600; background: var(--text); color: var(--bg); }
+
+  .dirs { margin-top: 1rem; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .dirs { grid-template-columns: 1fr 1fr; } }
+  .dir-head { display: flex; align-items: center; gap: .5rem; border-bottom: 2px solid var(--border); padding-bottom: .375rem; }
+  .dir-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trains { list-style: none; margin: 0; padding: 0; }
+  .trains li { display: flex; align-items: center; gap: .75rem; padding: .375rem 0; border-bottom: 1px solid var(--border); }
+  .trains li:last-child { border-bottom: 0; }
+  .train-dest { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trains li:first-child .train-dest { font-size: 1.125rem; }
+  .train-meta { margin-left: .5rem; font-size: .75rem; font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .wait { flex: none; font-variant-numeric: tabular-nums; }
+  .wait .num { font-size: 1.25rem; font-weight: 600; color: var(--dim); }
+  .wait.big .num { font-size: 1.875rem; font-weight: 700; color: var(--text); }
+  .wait .unit { margin-left: .25rem; font-size: .75rem; font-weight: 500; color: var(--dim); }
+  .arriving { display: inline-block; border-radius: 999px; background: var(--accent); color: #fff; padding: .25rem .75rem; font-size: .875rem; font-weight: 700; }
+  .board-foot { margin-top: .25rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .updated { margin: 0; font-size: .75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .expand-btn { display: flex; align-items: center; gap: .375rem; min-height: 2.5rem; padding: 0 .25rem; font-size: .875rem; font-weight: 600; color: var(--dim); }
+  .expand-btn svg { transition: transform .2s; }
+  .expand-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  /* Sections */
+  section.block { margin-top: 1.5rem; }
+  section.block > h2 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+  .hint { margin: .375rem 0 0; font-size: .875rem; color: var(--dim); }
+
+  /* Pinned cards */
+  .pins { margin-top: .75rem; display: grid; gap: .75rem; }
+  @media (min-width: 640px) { .pins { grid-template-columns: 1fr 1fr; } }
+  .pin-card { background: var(--surface); border-radius: 1rem; overflow: hidden; box-shadow: 0 1px 3px rgba(16,21,29,.08); }
+  .pin-card .card-bar { height: .375rem; }
+  .pin-body { padding: .875rem; }
+  .pin-head { display: flex; align-items: center; gap: .5rem; }
+  .pin-name { flex: 1; min-width: 0; text-align: left; font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pin-name .line-name { margin-left: .375rem; font-size: .75rem; font-weight: 500; color: var(--dim); }
+  .dir-chips { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .375rem; }
+  .chip { min-height: 2.25rem; border: 1px solid var(--border); border-radius: 999px; padding: 0 .625rem; font-size: .75rem; font-weight: 600; color: var(--dim); }
+  .chip[aria-pressed="true"] { border-color: transparent; color: #fff; }
+  .pin-trains { list-style: none; margin: .625rem 0 0; padding: 0; display: grid; gap: .375rem; }
+  .pin-trains li { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+  .pin-dir { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pin-dir .plat { font-size: .75rem; }
+  .pin-wait { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pin-wait .then { font-weight: 500; color: var(--dim); }
+  .pin-msg { margin: .625rem 0 0; font-size: .875rem; color: var(--dim); }
+
+  /* Search */
+  .search { margin-top: 1.5rem; }
+  .search input {
+    width: 100%; min-height: 2.75rem; border: 1px solid var(--border); border-radius: 1rem;
+    background: var(--surface); color: var(--text); padding: 0 1rem; font: inherit; font-size: 1rem; outline: none;
+  }
+  .search input::placeholder { color: var(--dim); }
+  .search input:focus { border-color: var(--dim); }
+  .results { margin-top: .5rem; background: var(--surface); border-radius: 1rem; overflow: hidden; box-shadow: 0 1px 3px rgba(16,21,29,.08); }
+  .results ul { list-style: none; margin: 0; padding: 0; }
+  .results li + li { border-top: 1px solid var(--border); }
+  .result { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3rem; padding: .5rem 1rem; text-align: left; }
+  .result .dot { width: .75rem; height: .75rem; border-radius: 999px; flex: none; }
+  .result .rname { flex: 1; font-weight: 600; }
+  .result .rline { font-size: .875rem; color: var(--dim); }
+  .no-results { margin: 0; padding: 1rem; font-size: .875rem; color: var(--dim); }
+
+  /* Lines + stations */
+  .line-chips { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .line-chip { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; border: 1px solid var(--border); border-radius: 999px; padding: 0 .875rem; background: var(--surface); font-size: .875rem; font-weight: 600; color: var(--dim); }
+  .line-chip .dot { width: .625rem; height: .625rem; border-radius: 999px; flex: none; }
+  .line-chip[aria-pressed="true"] { border-color: transparent; color: #fff; }
+  .stations-card { margin-top: 1rem; background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(16,21,29,.08); }
+  .stations { position: relative; list-style: none; margin: 0; padding: 0; }
+  .stations::before { content: ""; position: absolute; left: 7px; top: 1.25rem; bottom: 1.25rem; width: 3px; border-radius: 999px; background: var(--line-color, var(--border)); }
+  .stations li { position: relative; display: flex; align-items: center; gap: .75rem; padding: .25rem 0 .25rem 1.75rem; }
+  .st-dot { position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; border-radius: 999px; border: 3px solid var(--line-color, var(--border)); background: var(--surface); }
+  .st-dot.interchange { left: 0; width: 17px; height: 17px; }
+  .st-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; text-align: left; font-weight: 500; }
+  .st-name .names { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-name .alt { margin-left: .375rem; font-size: .75rem; font-weight: 400; color: var(--dim); }
+  .st-name[aria-current="true"] { font-weight: 700; }
+  .st-name .dot { width: .625rem; height: .625rem; border-radius: 999px; flex: none; }
+  .st-star { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; color: var(--dim); flex: none; }
+
+  .source { margin: 2rem 0 0; text-align: center; font-size: .75rem; color: var(--dim); }
+  .source + .source { margin-top: .375rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span class="live-label" id="liveLabel">Live</span>
+    <span class="clock"><span id="hkClock"></span> HKT</span>
+    <div class="top-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / 語言">
+        <button type="button" data-action="lang" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-action="lang" data-lang="zh" aria-pressed="false">繁</button>
+      </div>
+      <button type="button" class="icon-btn" data-action="refresh" id="refreshBtn" aria-label="Refresh arrivals">
+        <svg id="refreshIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="card" id="board"></div>
+
+  <section class="block" id="pinsSection" aria-label="Pinned stations"></section>
+
+  <div class="search">
+    <input type="search" id="searchInput" aria-label="Search stations" placeholder="Search station — English, 中文 or code" autocomplete="off" />
+    <div id="searchResults"></div>
+  </div>
+
+  <section class="block" id="linesSection" aria-label="Lines"></section>
+
+  <p class="source" id="sourceLine"></p>
+  <p class="source" id="homeHint"></p>
+</div>
+
+<script>
+"use strict";
+/* Live MTR next-train arrivals from DATA.GOV.HK, fetched directly in the
+   browser. Pins, pinned direction, language and last-viewed station are
+   saved only in this browser's localStorage, so each visitor's pins are
+   their own and never affect anyone else. */
+
+/* Line/station catalogue from MTR Open Data (mtr_lines_and_stations.csv). */
+var LINES = [{"code":"ISL","en":"Island Line","zh":"港島綫","color":"#0860A8","stations":[{"code":"KET","en":"Kennedy Town","zh":"堅尼地城"},{"code":"HKU","en":"HKU","zh":"香港大學"},{"code":"SYP","en":"Sai Ying Pun","zh":"西營盤"},{"code":"SHW","en":"Sheung Wan","zh":"上環"},{"code":"CEN","en":"Central","zh":"中環"},{"code":"ADM","en":"Admiralty","zh":"金鐘"},{"code":"WAC","en":"Wan Chai","zh":"灣仔"},{"code":"CAB","en":"Causeway Bay","zh":"銅鑼灣"},{"code":"TIH","en":"Tin Hau","zh":"天后"},{"code":"FOH","en":"Fortress Hill","zh":"炮台山"},{"code":"NOP","en":"North Point","zh":"北角"},{"code":"QUB","en":"Quarry Bay","zh":"鰂魚涌"},{"code":"TAK","en":"Tai Koo","zh":"太古"},{"code":"SWH","en":"Sai Wan Ho","zh":"西灣河"},{"code":"SKW","en":"Shau Kei Wan","zh":"筲箕灣"},{"code":"HFC","en":"Heng Fa Chuen","zh":"杏花邨"},{"code":"CHW","en":"Chai Wan","zh":"柴灣"}]},{"code":"TWL","en":"Tsuen Wan Line","zh":"荃灣綫","color":"#E2231A","stations":[{"code":"CEN","en":"Central","zh":"中環"},{"code":"ADM","en":"Admiralty","zh":"金鐘"},{"code":"TST","en":"Tsim Sha Tsui","zh":"尖沙咀"},{"code":"JOR","en":"Jordan","zh":"佐敦"},{"code":"YMT","en":"Yau Ma Tei","zh":"油麻地"},{"code":"MOK","en":"Mong Kok","zh":"旺角"},{"code":"PRE","en":"Prince Edward","zh":"太子"},{"code":"SSP","en":"Sham Shui Po","zh":"深水埗"},{"code":"CSW","en":"Cheung Sha Wan","zh":"長沙灣"},{"code":"LCK","en":"Lai Chi Kok","zh":"茘枝角"},{"code":"MEF","en":"Mei Foo","zh":"美孚"},{"code":"LAK","en":"Lai King","zh":"茘景"},{"code":"KWF","en":"Kwai Fong","zh":"葵芳"},{"code":"KWH","en":"Kwai Hing","zh":"葵興"},{"code":"TWH","en":"Tai Wo Hau","zh":"大窩口"},{"code":"TSW","en":"Tsuen Wan","zh":"荃灣"}]},{"code":"KTL","en":"Kwun Tong Line","zh":"觀塘綫","color":"#00A040","stations":[{"code":"WHA","en":"Whampoa","zh":"黃埔"},{"code":"HOM","en":"Ho Man Tin","zh":"何文田"},{"code":"YMT","en":"Yau Ma Tei","zh":"油麻地"},{"code":"MOK","en":"Mong Kok","zh":"旺角"},{"code":"PRE","en":"Prince Edward","zh":"太子"},{"code":"SKM","en":"Shek Kip Mei","zh":"石硤尾"},{"code":"KOT","en":"Kowloon Tong","zh":"九龍塘"},{"code":"LOF","en":"Lok Fu","zh":"樂富"},{"code":"WTS","en":"Wong Tai Sin","zh":"黃大仙"},{"code":"DIH","en":"Diamond Hill","zh":"鑽石山"},{"code":"CHH","en":"Choi Hung","zh":"彩虹"},{"code":"KOB","en":"Kowloon Bay","zh":"九龍灣"},{"code":"NTK","en":"Ngau Tau Kok","zh":"牛頭角"},{"code":"KWT","en":"Kwun Tong","zh":"觀塘"},{"code":"LAT","en":"Lam Tin","zh":"藍田"},{"code":"YAT","en":"Yau Tong","zh":"油塘"},{"code":"TIK","en":"Tiu Keng Leng","zh":"調景嶺"}]},{"code":"TKL","en":"Tseung Kwan O Line","zh":"將軍澳綫","color":"#7D499D","stations":[{"code":"NOP","en":"North Point","zh":"北角"},{"code":"QUB","en":"Quarry Bay","zh":"鰂魚涌"},{"code":"YAT","en":"Yau Tong","zh":"油塘"},{"code":"TIK","en":"Tiu Keng Leng","zh":"調景嶺"},{"code":"TKO","en":"Tseung Kwan O","zh":"將軍澳"},{"code":"HAH","en":"Hang Hau","zh":"坑口"},{"code":"POA","en":"Po Lam","zh":"寶琳"},{"code":"LHP","en":"LOHAS Park","zh":"康城"}]},{"code":"EAL","en":"East Rail Line","zh":"東鐵綫","color":"#53B7E8","stations":[{"code":"ADM","en":"Admiralty","zh":"金鐘"},{"code":"EXC","en":"Exhibition Centre","zh":"會展"},{"code":"HUH","en":"Hung Hom","zh":"紅磡"},{"code":"MKK","en":"Mong Kok East","zh":"旺角東"},{"code":"KOT","en":"Kowloon Tong","zh":"九龍塘"},{"code":"TAW","en":"Tai Wai","zh":"大圍"},{"code":"SHT","en":"Sha Tin","zh":"沙田"},{"code":"FOT","en":"Fo Tan","zh":"火炭"},{"code":"UNI","en":"University","zh":"大學"},{"code":"TAP","en":"Tai Po Market","zh":"大埔墟"},{"code":"TWO","en":"Tai Wo","zh":"太和"},{"code":"FAN","en":"Fanling","zh":"粉嶺"},{"code":"SHS","en":"Sheung Shui","zh":"上水"},{"code":"LOW","en":"Lo Wu","zh":"羅湖"},{"code":"LMC","en":"Lok Ma Chau","zh":"落馬洲"}]},{"code":"TML","en":"Tuen Ma Line","zh":"屯馬綫","color":"#923011","stations":[{"code":"WKS","en":"Wu Kai Sha","zh":"烏溪沙"},{"code":"MOS","en":"Ma On Shan","zh":"馬鞍山"},{"code":"HEO","en":"Heng On","zh":"恆安"},{"code":"TSH","en":"Tai Shui Hang","zh":"大水坑"},{"code":"SHM","en":"Shek Mun","zh":"石門"},{"code":"CIO","en":"City One","zh":"第一城"},{"code":"STW","en":"Sha Tin Wai","zh":"沙田圍"},{"code":"CKT","en":"Che Kung Temple","zh":"車公廟"},{"code":"TAW","en":"Tai Wai","zh":"大圍"},{"code":"HIK","en":"Hin Keng","zh":"顯徑"},{"code":"DIH","en":"Diamond Hill","zh":"鑽石山"},{"code":"KAT","en":"Kai Tak","zh":"啟德"},{"code":"SUW","en":"Sung Wong Toi","zh":"宋皇臺"},{"code":"TKW","en":"To Kwa Wan","zh":"土瓜灣"},{"code":"HOM","en":"Ho Man Tin","zh":"何文田"},{"code":"HUH","en":"Hung Hom","zh":"紅磡"},{"code":"ETS","en":"East Tsim Sha Tsui","zh":"尖東"},{"code":"AUS","en":"Austin","zh":"柯士甸"},{"code":"NAC","en":"Nam Cheong","zh":"南昌"},{"code":"MEF","en":"Mei Foo","zh":"美孚"},{"code":"TWW","en":"Tsuen Wan West","zh":"荃灣西"},{"code":"KSR","en":"Kam Sheung Road","zh":"錦上路"},{"code":"YUL","en":"Yuen Long","zh":"元朗"},{"code":"LOP","en":"Long Ping","zh":"朗屏"},{"code":"TIS","en":"Tin Shui Wai","zh":"天水圍"},{"code":"SIH","en":"Siu Hong","zh":"兆康"},{"code":"TUM","en":"Tuen Mun","zh":"屯門"}]},{"code":"TCL","en":"Tung Chung Line","zh":"東涌綫","color":"#F7943E","stations":[{"code":"HOK","en":"Hong Kong","zh":"香港"},{"code":"KOW","en":"Kowloon","zh":"九龍"},{"code":"OLY","en":"Olympic","zh":"奧運"},{"code":"NAC","en":"Nam Cheong","zh":"南昌"},{"code":"LAK","en":"Lai King","zh":"茘景"},{"code":"TSY","en":"Tsing Yi","zh":"青衣"},{"code":"SUN","en":"Sunny Bay","zh":"欣澳"},{"code":"TUC","en":"Tung Chung","zh":"東涌"}]},{"code":"AEL","en":"Airport Express","zh":"機場快綫","color":"#00888A","stations":[{"code":"HOK","en":"Hong Kong","zh":"香港"},{"code":"KOW","en":"Kowloon","zh":"九龍"},{"code":"TSY","en":"Tsing Yi","zh":"青衣"},{"code":"AIR","en":"Airport","zh":"機場"},{"code":"AWE","en":"AsiaWorld-Expo","zh":"博覽館"}]},{"code":"DRL","en":"Disneyland Resort Line","zh":"迪士尼綫","color":"#F173AC","stations":[{"code":"DIS","en":"Disneyland Resort","zh":"迪士尼"},{"code":"SUN","en":"Sunny Bay","zh":"欣澳"}]},{"code":"SIL","en":"South Island Line","zh":"南港島綫","color":"#A8B400","stations":[{"code":"ADM","en":"Admiralty","zh":"金鐘"},{"code":"OCP","en":"Ocean Park","zh":"海洋公園"},{"code":"WCH","en":"Wong Chuk Hang","zh":"黃竹坑"},{"code":"LET","en":"Lei Tung","zh":"利東"},{"code":"SOH","en":"South Horizons","zh":"海怡半島"}]}];
+var EXTRA_DESTINATIONS = { RAC: { code: "RAC", en: "Racecourse", zh: "馬場" } };
+
+var STR = {
+  en: {
+    live: "Live", updated: "Updated", refresh: "Refresh arrivals",
+    searchPlaceholder: "Search station — English, 中文 or code", searchLabel: "Search stations",
+    favourites: "Pinned stations", pin: "Pin station", unpin: "Unpin station",
+    pinHint: "Tap the star on any station to pin it here. Your pins are saved on this device only.",
+    lines: "Lines", stations: "Stations", to: "To", platform: "Platform",
+    arriving: "Arriving", min: "min", delayed: "Service delay reported on this line",
+    noTrains: "No upcoming trains shown right now — service may have ended for the night.",
+    loadError: "Couldn't load live arrivals.", retry: "Retry",
+    loading: "Loading live arrivals…", interchange: "Interchange",
+    source: "Live data: MTR via DATA.GOV.HK · refreshes every 30 seconds",
+    homeHint: "Tip: Share → Add to Home Screen for an app-like icon.",
+    noResults: "No station matches that search.", bothDirections: "Both",
+    pinnedDirection: "Pinned direction", then: "then",
+    showMoreTrains: "Show more trains", showFewerTrains: "Show fewer trains"
+  },
+  zh: {
+    live: "即時", updated: "更新於", refresh: "重新整理班次",
+    searchPlaceholder: "搜尋車站 — 中文、English 或代碼", searchLabel: "搜尋車站",
+    favourites: "已釘選車站", pin: "釘選車站", unpin: "取消釘選",
+    pinHint: "點按任何車站旁的星號，即可釘選到這裡。你的釘選只會儲存在這部裝置。",
+    lines: "路線", stations: "車站", to: "往", platform: "月台",
+    arriving: "即將到站", min: "分鐘", delayed: "此路線現正有服務延誤",
+    noTrains: "現時沒有顯示即將到站的列車 — 服務可能已結束。",
+    loadError: "未能載入即時班次。", retry: "重試",
+    loading: "正在載入即時班次…", interchange: "轉乘",
+    source: "即時資料：港鐵（經 DATA.GOV.HK）· 每 30 秒自動更新",
+    homeHint: "小提示：分享 → 加入主畫面，即可像應用程式一樣開啟。",
+    noResults: "沒有符合搜尋的車站。", bothDirections: "雙向",
+    pinnedDirection: "釘選方向", then: "下一班",
+    showMoreTrains: "顯示更多班次", showFewerTrains: "顯示較少班次"
+  }
+};
+
+/* Direction termini per line, for the UP / DOWN headings. */
+var TERMINI = {
+  ISL: { UP: { en: "Chai Wan", zh: "柴灣" }, DOWN: { en: "Kennedy Town", zh: "堅尼地城" } },
+  TWL: { UP: { en: "Tsuen Wan", zh: "荃灣" }, DOWN: { en: "Central", zh: "中環" } },
+  KTL: { UP: { en: "Tiu Keng Leng", zh: "調景嶺" }, DOWN: { en: "Whampoa", zh: "黃埔" } },
+  TKL: { UP: { en: "Po Lam / LOHAS Park", zh: "寶琳／康城" }, DOWN: { en: "North Point", zh: "北角" } },
+  EAL: { UP: { en: "Lo Wu / Lok Ma Chau", zh: "羅湖／落馬洲" }, DOWN: { en: "Admiralty", zh: "金鐘" } },
+  TML: { UP: { en: "Tuen Mun", zh: "屯門" }, DOWN: { en: "Wu Kai Sha", zh: "烏溪沙" } },
+  TCL: { UP: { en: "Tung Chung", zh: "東涌" }, DOWN: { en: "Hong Kong", zh: "香港" } },
+  AEL: { UP: { en: "AsiaWorld-Expo", zh: "博覽館" }, DOWN: { en: "Hong Kong", zh: "香港" } },
+  DRL: { UP: { en: "Sunny Bay", zh: "欣澳" }, DOWN: { en: "Disneyland Resort", zh: "迪士尼" } },
+  SIL: { UP: { en: "South Horizons", zh: "海怡半島" }, DOWN: { en: "Admiralty", zh: "金鐘" } }
+};
+
+var REFRESH_MS = 30000;
+var MAX_PINS = 12;
+var COMPACT_TRAINS = 2;
+var PINS_KEY = "mtr-trains-pins";
+var LANG_KEY = "mtr-trains-lang";
+var LAST_STATION_KEY = "mtr-trains-last-station";
+
+/* ---------- catalogue helpers ---------- */
+function lineByCode(code) {
+  for (var i = 0; i < LINES.length; i++) if (LINES[i].code === code) return LINES[i];
+  return null;
+}
+function stationName(code) {
+  if (EXTRA_DESTINATIONS[code]) return EXTRA_DESTINATIONS[code];
+  for (var i = 0; i < LINES.length; i++) {
+    var sts = LINES[i].stations;
+    for (var j = 0; j < sts.length; j++) if (sts[j].code === code) return sts[j];
+  }
+  return null;
+}
+function interchangeLines(stationCode, exceptLine) {
+  return LINES.filter(function (l) {
+    return l.code !== exceptLine && l.stations.some(function (s) { return s.code === stationCode; });
+  });
+}
+function isRealStation(line, station) {
+  var l = lineByCode(line);
+  return !!l && l.stations.some(function (s) { return s.code === station; });
+}
+
+/* ---------- per-visitor storage (this browser only) ---------- */
+function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ } }
+
+function readPins() {
+  try {
+    var raw = storageGet(PINS_KEY);
+    if (!raw) return [];
+    var parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    var pins = [];
+    for (var i = 0; i < parsed.length; i++) {
+      var p = parsed[i] || {};
+      if (typeof p.line !== "string" || typeof p.station !== "string") continue;
+      if (!isRealStation(p.line, p.station)) continue;
+      if (pins.some(function (x) { return x.line === p.line && x.station === p.station; })) continue;
+      pins.push({
+        line: p.line, station: p.station,
+        direction: (p.direction === "UP" || p.direction === "DOWN") ? p.direction : "BOTH"
+      });
+      if (pins.length >= MAX_PINS) break;
+    }
+    return pins;
+  } catch (e) { return []; }
+}
+function readLastStation() {
+  try {
+    var raw = storageGet(LAST_STATION_KEY);
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.line !== "string" || typeof parsed.station !== "string") return null;
+    if (!isRealStation(parsed.line, parsed.station)) return null;
+    return { line: parsed.line, station: parsed.station };
+  } catch (e) { return null; }
+}
+
+/* ---------- state ---------- */
+var lang = storageGet(LANG_KEY) === "zh" ? "zh" : "en";
+var pins = readPins();
+/* Reopen where this visitor left off; else their first pin; a brand-new
+   visitor starts unpinned at Central. */
+var initial = readLastStation() ||
+  (pins[0] ? { line: pins[0].line, station: pins[0].station } : { line: "TWL", station: "CEN" });
+var sel = { line: initial.line, station: initial.station };
+var browseLine = initial.line;
+var expanded = false;
+var search = "";
+var boardData = null;      /* arrivals for sel, or null while first loading */
+var boardLoading = true;
+var pinData = {};          /* "LINE-STA" -> arrivals */
+var fetching = 0;
+
+function t() { return STR[lang]; }
+function name(x) { return x ? (lang === "zh" ? x.zh : x.en) : ""; }
+function altName(x) { return x ? (lang === "zh" ? x.en : x.zh) : ""; }
+function destLabel(code) { var s = stationName(code); return s ? name(s) : code; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function pinFor(line, station) {
+  for (var i = 0; i < pins.length; i++)
+    if (pins[i].line === line && pins[i].station === station) return pins[i];
+  return null;
+}
+
+/* ---------- time helpers ---------- */
+function minutesUntil(time, nowMs) {
+  var ms = Date.parse(time.replace(" ", "T") + "+08:00");
+  if (!isFinite(ms)) return 0;
+  return Math.max(0, Math.round((ms - nowMs) / 60000));
+}
+function waitLabel(time, nowMs) {
+  var mins = minutesUntil(time, nowMs);
+  return mins === 0 ? t().arriving : mins + " " + t().min;
+}
+function clockOf(stamp) {
+  if (!stamp) return "";
+  var part = stamp.split(" ")[1] || "";
+  return part.slice(0, 5);
+}
+function hkClock(nowMs) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+  }).format(new Date(nowMs));
+}
+
+/* ---------- live feed ---------- */
+function parseTrains(raw) {
+  if (!Array.isArray(raw)) return [];
+  var trains = [];
+  raw.forEach(function (item) {
+    if (!item || typeof item.dest !== "string" || typeof item.time !== "string") return;
+    trains.push({
+      dest: item.dest,
+      platform: typeof item.plat === "string" ? item.plat : "",
+      time: item.time
+    });
+  });
+  return trains;
+}
+function fetchArrivals(line, station) {
+  var url = "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=" +
+    encodeURIComponent(line) + "&sta=" + encodeURIComponent(station);
+  var controller = ("AbortController" in window) ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+  return fetch(url, controller ? { signal: controller.signal } : undefined)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (body) {
+      var entry = body && body.data ? body.data[line + "-" + station] : null;
+      if (!body || body.status !== 1 || !entry) {
+        return {
+          line: line, station: station, ok: false, updatedAt: null, isDelay: false,
+          directions: [],
+          error: (body && typeof body.message === "string" && body.message) ? body.message : null
+        };
+      }
+      var directions = [];
+      var up = parseTrains(entry.UP);
+      var down = parseTrains(entry.DOWN);
+      if (up.length) directions.push({ dir: "UP", trains: up });
+      if (down.length) directions.push({ dir: "DOWN", trains: down });
+      return {
+        line: line, station: station, ok: true,
+        updatedAt: typeof entry.curr_time === "string" ? entry.curr_time
+          : (typeof body.curr_time === "string" ? body.curr_time : null),
+        isDelay: body.isdelay === "Y",
+        directions: directions, error: null
+      };
+    })
+    .catch(function (e) {
+      return {
+        line: line, station: station, ok: false, updatedAt: null, isDelay: false,
+        directions: [], error: e && e.message ? e.message : null
+      };
+    })
+    .then(function (result) { if (timer) clearTimeout(timer); return result; });
+}
+
+function refreshAll() {
+  fetching++;
+  updateRefreshIcon();
+  var wantLine = sel.line, wantStation = sel.station;
+  var jobs = [fetchArrivals(wantLine, wantStation).then(function (arr) {
+    if (sel.line === wantLine && sel.station === wantStation) {
+      boardData = arr;
+      boardLoading = false;
+      renderBoard();
+    }
+  })];
+  pins.forEach(function (pin) {
+    jobs.push(fetchArrivals(pin.line, pin.station).then(function (arr) {
+      pinData[pin.line + "-" + pin.station] = arr;
+      renderPins();
+    }));
+  });
+  Promise.all(jobs).then(function () { fetching--; updateRefreshIcon(); });
+}
+function updateRefreshIcon() {
+  document.getElementById("refreshIcon").classList.toggle("spin", fetching > 0);
+}
+
+/* ---------- rendering ---------- */
+function starSVG(filled) {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="' +
+    (filled ? "#f5a623" : "none") + '" stroke="' + (filled ? "#f5a623" : "currentColor") +
+    '" stroke-width="1.8"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5l-4.2-4 5.7-.7z" stroke-linejoin="round"/></svg>';
+}
+function waitHTML(time, big) {
+  var mins = minutesUntil(time, Date.now());
+  if (mins === 0) return '<span class="arriving">' + esc(t().arriving) + "</span>";
+  return '<span class="num">' + mins + '</span><span class="unit">' + esc(t().min) + "</span>";
+}
+
+function renderBoard() {
+  var line = lineByCode(sel.line);
+  var station = stationName(sel.station);
+  var pin = pinFor(sel.line, sel.station);
+  var html = '<div class="card-bar" style="background:' + esc(line ? line.color : "") + '"></div><div class="card-body">';
+  html += '<div class="board-head"><div class="board-title">';
+  html += "<h1>" + esc(name(station)) + '<span class="alt">' + esc(altName(station)) + "</span></h1>";
+  if (line) html += '<span class="pill" style="background:' + esc(line.color) + '">' + esc(name(line)) + "</span>";
+  interchangeLines(sel.station, sel.line).forEach(function (l) {
+    html += '<button type="button" class="pill" data-action="pick" data-line="' + esc(l.code) +
+      '" data-station="' + esc(sel.station) + '" data-scroll="0" aria-label="' +
+      esc(t().interchange + ": " + name(l)) + '" style="background:' + esc(l.color) + '">' +
+      esc(name(l)) + "</button>";
+  });
+  html += '</div><button type="button" class="star-btn" data-action="toggle-pin" data-line="' +
+    esc(sel.line) + '" data-station="' + esc(sel.station) + '" aria-pressed="' + !!pin +
+    '" aria-label="' + esc(pin ? t().unpin : t().pin) + '">' + starSVG(!!pin) + "</button></div>";
+
+  var arr = boardData;
+  if (arr && arr.isDelay) html += '<p class="delay">' + esc(t().delayed) + "</p>";
+
+  if (boardLoading && !arr) {
+    html += '<p class="board-msg">' + esc(t().loading) + "</p>";
+  } else if (!arr || !arr.ok) {
+    html += '<div class="board-msg"><p>' + esc(t().loadError) +
+      (arr && arr.error ? " (" + esc(arr.error) + ")" : "") +
+      '</p><button type="button" class="retry" data-action="refresh">' + esc(t().retry) + "</button></div>";
+  } else if (arr.directions.length === 0) {
+    html += '<p class="board-msg">' + esc(t().noTrains) + "</p>";
+  } else {
+    html += '<div class="dirs">';
+    arr.directions.forEach(function (d) {
+      var term = TERMINI[sel.line] ? TERMINI[sel.line][d.dir] : null;
+      var dirPinned = !!pin && pin.direction === d.dir;
+      var shown = expanded ? d.trains : d.trains.slice(0, COMPACT_TRAINS);
+      html += '<section aria-label="' + esc(t().to + " " + name(term)) + '">';
+      html += '<div class="dir-head" style="border-color:' + esc(line ? line.color : "") + '">';
+      html += "<h2>" + esc(t().to) + " " + esc(name(term)) + "</h2>";
+      html += '<button type="button" class="star-btn plain" data-action="pin-direction" data-dir="' + d.dir +
+        '" aria-pressed="' + dirPinned + '" aria-label="' + esc(dirPinned
+          ? t().bothDirections + ": " + name(station)
+          : t().pin + ": " + name(station) + " " + t().to + " " + name(term)) + '">' +
+        starSVG(dirPinned) + "</button></div>";
+      html += '<ul class="trains">';
+      shown.forEach(function (train, i) {
+        html += '<li><div class="train-dest">' + esc(destLabel(train.dest)) +
+          '<span class="train-meta">' + esc(t().platform) + " " + esc(train.platform) +
+          " · " + esc(clockOf(train.time)) + "</span></div>" +
+          '<span class="wait' + (i === 0 ? " big" : "") + '" data-wait="' + esc(train.time) +
+          '" data-big="' + (i === 0 ? "1" : "") + '">' + waitHTML(train.time, i === 0) + "</span></li>";
+      });
+      html += "</ul></section>";
+    });
+    html += "</div>";
+  }
+
+  html += '<div class="board-foot"><p class="updated">' +
+    (arr && arr.updatedAt ? esc(t().updated + " " + clockOf(arr.updatedAt) + " HKT") : "") + "</p>";
+  if (arr && arr.ok && arr.directions.some(function (d) { return d.trains.length > COMPACT_TRAINS; })) {
+    html += '<button type="button" class="expand-btn" data-action="expand" aria-expanded="' + expanded + '">' +
+      esc(expanded ? t().showFewerTrains : t().showMoreTrains) +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  }
+  html += "</div></div>";
+  document.getElementById("board").innerHTML = html;
+}
+
+function renderPins() {
+  var section = document.getElementById("pinsSection");
+  section.setAttribute("aria-label", t().favourites);
+  var html = "<h2>" + esc(t().favourites) + "</h2>";
+  if (pins.length === 0) {
+    html += '<p class="hint">' + esc(t().pinHint) + "</p>";
+    section.innerHTML = html;
+    return;
+  }
+  html += '<div class="pins">';
+  pins.forEach(function (pin) {
+    var line = lineByCode(pin.line);
+    var st = stationName(pin.station);
+    var arr = pinData[pin.line + "-" + pin.station];
+    var termini = TERMINI[pin.line];
+    var chosenTerm = pin.direction === "BOTH" || !termini ? null : termini[pin.direction];
+    var shownDirs = (arr && arr.directions ? arr.directions : []).filter(function (d) {
+      return pin.direction === "BOTH" || d.dir === pin.direction;
+    });
+    html += '<div class="pin-card"><div class="card-bar" style="background:' +
+      esc(line ? line.color : "") + '"></div><div class="pin-body">';
+    html += '<div class="pin-head"><button type="button" class="pin-name" data-action="pick" data-line="' +
+      esc(pin.line) + '" data-station="' + esc(pin.station) + '">' +
+      esc(name(st) + (chosenTerm ? " → " + name(chosenTerm) : "")) +
+      '<span class="line-name">' + esc(name(line)) + "</span></button>";
+    html += '<button type="button" class="star-btn plain" data-action="toggle-pin" data-line="' +
+      esc(pin.line) + '" data-station="' + esc(pin.station) + '" aria-label="' +
+      esc(t().unpin + ": " + name(st)) + '">' + starSVG(true) + "</button></div>";
+
+    html += '<div class="dir-chips" role="group" aria-label="' +
+      esc(t().pinnedDirection + ": " + name(st)) + '">';
+    [["BOTH", t().bothDirections],
+     ["UP", "→ " + name(termini ? termini.UP : null)],
+     ["DOWN", "→ " + name(termini ? termini.DOWN : null)]].forEach(function (opt) {
+      var active = pin.direction === opt[0];
+      html += '<button type="button" class="chip" data-action="pin-chip" data-line="' + esc(pin.line) +
+        '" data-station="' + esc(pin.station) + '" data-dir="' + opt[0] + '" aria-pressed="' + active + '"' +
+        (active && line ? ' style="background:' + esc(line.color) + '"' : "") + ">" +
+        esc(opt[1]) + "</button>";
+    });
+    html += "</div>";
+
+    if (arr && arr.ok && shownDirs.length > 0) {
+      html += '<ul class="pin-trains">';
+      shownDirs.forEach(function (d) {
+        var first = d.trains[0], second = d.trains[1];
+        if (!first) return;
+        var platforms = [];
+        [first, second].forEach(function (tr) {
+          if (tr && tr.platform && platforms.indexOf(tr.platform) === -1) platforms.push(tr.platform);
+        });
+        html += '<li><span class="pin-dir">' + esc(t().to + " " +
+          (termini ? name(termini[d.dir]) : destLabel(first.dest))) +
+          (platforms.length ? '<span class="plat"> · ' + esc(t().platform) + " " +
+            esc(platforms.join("/")) + "</span>" : "") + "</span>" +
+          '<span class="pin-wait"><span data-waitlabel="' + esc(first.time) + '">' +
+          esc(waitLabel(first.time, Date.now())) + "</span>" +
+          (second ? '<span class="then"> · ' + esc(t().then) + ' <span data-waitlabel="' +
+            esc(second.time) + '">' + esc(waitLabel(second.time, Date.now())) + "</span></span>" : "") +
+          "</span></li>";
+      });
+      html += "</ul>";
+    } else {
+      html += '<p class="pin-msg">' + esc(!arr ? t().loading : arr.ok ? t().noTrains : t().loadError) + "</p>";
+    }
+    html += "</div></div>";
+  });
+  html += "</div>";
+  section.innerHTML = html;
+}
+
+function renderSearch() {
+  var box = document.getElementById("searchResults");
+  var q = search.trim().toLowerCase();
+  if (!q) { box.innerHTML = ""; return; }
+  var results = [];
+  LINES.forEach(function (line) {
+    line.stations.forEach(function (s) {
+      if (s.en.toLowerCase().indexOf(q) !== -1 || s.zh.indexOf(search.trim()) !== -1 ||
+          s.code.toLowerCase() === q) {
+        results.push({ line: line, code: s.code, en: s.en, zh: s.zh });
+      }
+    });
+  });
+  results = results.slice(0, 30);
+  var html = '<div class="results">';
+  if (results.length === 0) {
+    html += '<p class="no-results">' + esc(t().noResults) + "</p>";
+  } else {
+    html += "<ul>";
+    results.forEach(function (r) {
+      html += '<li><button type="button" class="result" data-action="pick" data-line="' +
+        esc(r.line.code) + '" data-station="' + esc(r.code) + '">' +
+        '<span class="dot" style="background:' + esc(r.line.color) + '" aria-hidden="true"></span>' +
+        '<span class="rname">' + esc(name(r)) + '</span>' +
+        '<span class="rline">' + esc(name(r.line)) + "</span></button></li>";
+    });
+    html += "</ul>";
+  }
+  html += "</div>";
+  box.innerHTML = html;
+}
+
+function renderLines() {
+  var section = document.getElementById("linesSection");
+  section.setAttribute("aria-label", t().lines);
+  var browse = lineByCode(browseLine) || LINES[0];
+  var html = "<h2>" + esc(t().lines) + '</h2><div class="line-chips">';
+  LINES.forEach(function (line) {
+    var active = browseLine === line.code;
+    html += '<button type="button" class="line-chip" data-action="browse" data-line="' + esc(line.code) +
+      '" aria-pressed="' + active + '"' + (active ? ' style="background:' + esc(line.color) + '"' : "") +
+      '><span class="dot" style="background:' + esc(active ? "#fff" : line.color) +
+      '" aria-hidden="true"></span>' + esc(name(line)) + "</button>";
+  });
+  html += '</div><div class="stations-card"><h3 class="sr-only">' +
+    esc(name(browse) + " · " + t().stations) + '</h3><ol class="stations" style="--line-color:' +
+    esc(browse.color) + '">';
+  browse.stations.forEach(function (s) {
+    var others = interchangeLines(s.code, browse.code);
+    var isSel = sel.line === browse.code && sel.station === s.code;
+    var pin = pinFor(browse.code, s.code);
+    html += '<li><span class="st-dot' + (others.length ? " interchange" : "") + '" aria-hidden="true"></span>';
+    html += '<button type="button" class="st-name" data-action="pick" data-line="' + esc(browse.code) +
+      '" data-station="' + esc(s.code) + '"' + (isSel ? ' aria-current="true"' : "") +
+      '><span class="names">' + esc(name(s)) + '<span class="alt">' + esc(altName(s)) + "</span></span>";
+    others.forEach(function (l) {
+      html += '<span class="dot" style="background:' + esc(l.color) + '" aria-hidden="true"></span>';
+    });
+    html += '</button><button type="button" class="st-star" data-action="toggle-pin" data-line="' +
+      esc(browse.code) + '" data-station="' + esc(s.code) + '" aria-pressed="' + !!pin +
+      '" aria-label="' + esc((pin ? t().unpin : t().pin) + ": " + name(s)) + '">' +
+      starSVG(!!pin) + "</button></li>";
+  });
+  html += "</ol></div>";
+  section.innerHTML = html;
+}
+
+function renderChrome() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.getElementById("liveLabel").textContent = t().live;
+  document.getElementById("refreshBtn").setAttribute("aria-label", t().refresh);
+  document.querySelectorAll("[data-action='lang']").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+  });
+  var input = document.getElementById("searchInput");
+  input.setAttribute("aria-label", t().searchLabel);
+  input.setAttribute("placeholder", t().searchPlaceholder);
+  document.getElementById("sourceLine").textContent = t().source;
+  document.getElementById("homeHint").textContent = t().homeHint;
+}
+function renderAll() {
+  renderChrome();
+  renderBoard();
+  renderPins();
+  renderSearch();
+  renderLines();
+}
+
+/* ---------- actions ---------- */
+function savePins() { storageSet(PINS_KEY, JSON.stringify(pins)); }
+
+function pick(line, station, scroll) {
+  sel = { line: line, station: station };
+  browseLine = line;
+  expanded = false;
+  search = "";
+  document.getElementById("searchInput").value = "";
+  storageSet(LAST_STATION_KEY, JSON.stringify({ line: line, station: station }));
+  boardData = null;
+  boardLoading = true;
+  renderAll();
+  refreshAll();
+  if (scroll !== false) {
+    document.getElementById("board").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function togglePin(line, station) {
+  if (pinFor(line, station)) {
+    pins = pins.filter(function (p) { return !(p.line === line && p.station === station); });
+  } else if (pins.length < MAX_PINS) {
+    pins.push({ line: line, station: station, direction: "BOTH" });
+  }
+  savePins();
+  renderBoard();
+  renderPins();
+  renderLines();
+  refreshAll();
+}
+/* Pin the selected station for one direction (tap again for both). */
+function pinDirection(dir) {
+  var existing = pinFor(sel.line, sel.station);
+  if (!existing) {
+    if (pins.length >= MAX_PINS) return;
+    pins.push({ line: sel.line, station: sel.station, direction: dir });
+  } else {
+    existing.direction = existing.direction === dir ? "BOTH" : dir;
+  }
+  savePins();
+  renderBoard();
+  renderPins();
+  renderLines();
+  refreshAll();
+}
+function setPinDirection(line, station, direction) {
+  var pin = pinFor(line, station);
+  if (!pin) return;
+  pin.direction = direction;
+  savePins();
+  renderBoard();
+  renderPins();
+}
+
+document.addEventListener("click", function (event) {
+  var btn = event.target.closest ? event.target.closest("[data-action]") : null;
+  if (!btn) return;
+  var action = btn.getAttribute("data-action");
+  if (action === "lang") {
+    lang = btn.getAttribute("data-lang") === "zh" ? "zh" : "en";
+    storageSet(LANG_KEY, lang);
+    renderAll();
+  } else if (action === "refresh") {
+    refreshAll();
+  } else if (action === "pick") {
+    pick(btn.getAttribute("data-line"), btn.getAttribute("data-station"),
+      btn.getAttribute("data-scroll") !== "0");
+  } else if (action === "toggle-pin") {
+    togglePin(btn.getAttribute("data-line"), btn.getAttribute("data-station"));
+  } else if (action === "pin-direction") {
+    pinDirection(btn.getAttribute("data-dir"));
+  } else if (action === "pin-chip") {
+    setPinDirection(btn.getAttribute("data-line"), btn.getAttribute("data-station"),
+      btn.getAttribute("data-dir"));
+  } else if (action === "browse") {
+    browseLine = btn.getAttribute("data-line");
+    renderLines();
+  } else if (action === "expand") {
+    expanded = !expanded;
+    renderBoard();
+  }
+});
+document.getElementById("searchInput").addEventListener("input", function (event) {
+  search = event.target.value;
+  renderSearch();
+});
+
+/* ---------- clocks + refresh loop ---------- */
+function tick() {
+  var now = Date.now();
+  document.getElementById("hkClock").textContent = hkClock(now);
+  document.querySelectorAll("[data-wait]").forEach(function (el) {
+    el.innerHTML = waitHTML(el.getAttribute("data-wait"), el.getAttribute("data-big") === "1");
+  });
+  document.querySelectorAll("[data-waitlabel]").forEach(function (el) {
+    el.textContent = waitLabel(el.getAttribute("data-waitlabel"), now);
+  });
+}
+renderAll();
+tick();
+refreshAll();
+setInterval(tick, 1000);
+setInterval(function () { if (!document.hidden) refreshAll(); }, REFRESH_MS);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) refreshAll();
+});
+</script>
+</body>
+</html>
